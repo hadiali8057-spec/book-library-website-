@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE BOOK OF REALITY</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 18px;
+    background: #080600;
+    color: #fff2c2;
+    font-family: Georgia, serif;
+}
+
+.cover {
+    margin-top: 35px;
+    padding: 35px 12px;
+    text-align: center;
+    background: radial-gradient(circle at top, #705000, #100b00 75%);
+    border: 3px solid #d4af37;
+    border-radius: 22px;
+    box-shadow: 0 0 25px #b8860b;
+}
+
+.crown {
+    font-size: 65px;
+}
+
+h1 {
+    color: #ffd700;
+    font-size: 29px;
+    text-shadow: 0 0 12px gold;
+}
+
+.subtitle {
+    color: #e6c875;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.gold-line {
+    height: 2px;
+    background: linear-gradient(to right, transparent, gold, transparent);
+    margin: 22px 0;
+}
+
+button {
+    background: linear-gradient(145deg, #d4af37, #765000);
+    color: #100b00;
+    border: 2px solid #ffe28a;
+    border-radius: 12px;
+    padding: 14px 25px;
+    font-weight: bold;
+    margin: 5px;
+}
+
+#chapters {
+    display: none;
+    margin-top: 30px;
+}
+
+.chapter {
+    display: block;
+    width: 100%;
+    background: linear-gradient(145deg, #332400, #100b00);
+    color: gold;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    padding: 15px 8px;
+    margin: 10px 0;
+    text-align: left;
+}
+  
+#favoriteButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fff0f5;
+    color: #e91e63;
+    font-size: 40px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#favoriteButton.active {
+    animation: heartPop 0.5s ease;
+}
+
+@keyframes heartPop {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.wing {
+    display: inline-block;
+    font-size: 25px;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+#favoriteButton.active .wing {
+    opacity: 1;
+}
+
+.left-wing {
+    transform: translateX(10px);
+}
+
+.right-wing {
+    transform: translateX(-10px);
+}
+
+#favoriteButton.active .left-wing,
+#favoriteButton.active .right-wing {
+    transform: translateX(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cover">
+    <div class="crown">👑</div>
+    <h1>THE BOOK OF REALITY</h1>
+    <p class="subtitle">SCIENCE • PSYCHOLOGY • HUMAN MIND</p>
+    <div class="gold-line"></div>
+    <p>✦ ENTER THE WORLD OF KNOWLEDGE ✦</p>
+    <button onclick="openBook()">OPEN BOOK</button>
+</div>
+
+<div id="chapters">
+    <h2 style="color:gold;text-align:center;">👑 CHAPTERS 👑</h2>
+
+    <button class="chapter" onclick="openChapter(1)">01. What Is Reality?</button>
+    <button class="chapter" onclick="openChapter(2)">02. The Mystery of Existence</button>
+    <button class="chapter" onclick="openChapter(3)">03. The Power of Perception</button>
+    <button class="chapter" onclick="openChapter(4)">04. The Questions We Ask</button>
+    <button class="chapter" onclick="openChapter(5)">05. Knowledge and Truth</button>
+    <button class="chapter" onclick="openChapter(6)">06. Time and Change</button>
+    <button class="chapter" onclick="openChapter(7)">07. Choices and Consequences</button>
+    <button class="chapter" onclick="openChapter(8)">08. Fear and Courage</button>
+    <button class="chapter" onclick="openChapter(9)">09. The World We Share</button>
+    <button class="chapter" onclick="openChapter(10)">10. Dreams and Goals</button>
+    <button class="chapter" onclick="openChapter(11)">11. The Future</button>
+    <button class="chapter" onclick="openChapter(12)">12. The Power of the Mind</button>
+    <button class="chapter" onclick="openChapter(13)">13. Success and Failure</button>
+    <button class="chapter" onclick="openChapter(14)">14. Learning from Mistakes</button>
+    <button class="chapter" onclick="openChapter(15)">15. The Value of Time</button>
+    <button class="chapter" onclick="openChapter(16)">16. People and Relationships</button>
+    <button class="chapter" onclick="openChapter(17)">17. Freedom and Responsibility</button>
+    <button class="chapter" onclick="openChapter(18)">18. The Hard Work of Students</button>
+    <button class="chapter" onclick="openChapter(19)">19. Hope and Perseverance</button>
+    <button class="chapter" onclick="openChapter(20)">20. The Meaning of Life</button>
+</div>
+<div id="chapterText" style="display:none; padding:20px;">
+</div>
+  
+<h2>Chapter ${number}</h2>
+
+<button id="favoriteButton"
+onclick="toggleFavorite()"
+style="font-size:30px; background:none; border:none; cursor:pointer;">
+♡
+</button>
+
+<script>
+function openBook() {
+  showWelcomePopup();
+    document.getElementById("chapters").style.display = "block";
+    document.getElementById("chapters").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+let currentChapter = 1;
+
+
+function openChapter(number) {
+    currentChapter = number;
+    let box = document.getElementById("chapterText");
+    box.style.display = "block";
+
+  let savedText = (window.chapters && window.chapters[number]) || localStorage.getItem("chapter_" + number) || "";
+
+    box.innerHTML = `
+        <h2>Chapter ${number}</h2>
+        <select id="translateLanguage">
+    <option value="">Translate chapter</option>
+    <option value="hi">Hindi</option>
+    <option value="ur">Urdu</option>
+    <option value="en">English</option>
+</select>
+
+<button onclick="translateChapter()">Translate</button>
+<button onclick="speakChapter()">🔊 Listen</button>
+<button onclick="stopSpeaking()">⏹ Stop</button>
+        <button id="favoriteButton"
+onclick="toggleFavorite()"
+class="${localStorage.getItem("favorite_" + number) === "true" ? "active" : ""}">
+${localStorage.getItem("favorite_" + number) === "true"
+? '<span class="wing left-wing">.</span>💗<span class="wing right-wing">.</span>'
+: '♡'}
+</button>
+<button id="favoriteButton"
+onclick="toggleFavorite()"
+style="font-size:30px; background:none; border:none; cursor:pointer;">
+${localStorage.getItem("favorite_" + number) === "true" ? "💗" : "♡"}
+</button>
+        <div id="readingArea"
+        style="white-space:pre-wrap; line-height:1.8; margin-top:20px;"></div>
+
+    `;
+
+    if (savedText) {
+        showChapterText(savedText);
+    }
+
+    setTimeout(function() {
+        box.scrollIntoView({behavior:"smooth", block:"start"});
+    }, 100);
+}
+function nextChapter() {
+    if (currentChapter < 20) {
+        openChapter(currentChapter + 1);
+    } else {
+        alert("Ye aakhri chapter hai!");
+    }
+}
+
+function previousChapter() {
+    if (currentChapter > 1) {
+        openChapter(currentChapter - 1);
+    } else {
+        alert("Ye pehla chapter hai!");
+    }
+}
+
+function editChapter() {
+    let input = document.getElementById("chapterInput");
+    input.style.display = "block";
+}
+function showChapterText(text) {
+    document.getElementById("readingArea").textContent = text;
+}
+
+
+function showChapterText(text) {
+    document.getElementById("readingArea").textContent = text;
+}
+function showWelcomePopup() {
+    let popup = document.createElement("div");
+
+    popup.innerHTML = `
+        <div style="
+            position:fixed;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            background:white;
+            color:black;
+            padding:25px;
+            width:85%;
+            max-width:320px;
+            text-align:center;
+            border-radius:15px;
+            z-index:9999;
+        ">
+            <h2>Thank You!</h2>
+            <p>Thank you for choosing my book!</p>
+            <button onclick="this.parentElement.parentElement.remove()">
+                OK
+            </button>
+        </div>
+    `;
+
+    document.body.appendChild(popup);
+  }
+  
+
+function toggleFavorite() {
+    let button = document.getElementById("favoriteButton");
+    let key = "favorite_" + currentChapter;
+    let isFavorite = localStorage.getItem(key) === "true";
+
+    if (isFavorite) {
+        localStorage.removeItem(key);
+        button.innerHTML = "♡";
+    } else {
+        localStorage.setItem(key, "true");
+        button.innerHTML = "💗";
+    }
+}
+
+async function translateChapter() {
+    let language = document.getElementById("translateLanguage").value;
+
+    if (!language) {
+        alert("Pehle language select karo");
+        return;
+    }
+
+    let input = document.getElementById("readingArea");
+let originalText = input.textContent;
+
+    if (!originalText.trim()) {
+        alert("Chapter ka text nahi mila");
+        return;
+    }
+
+    if (language === "en") {
+        showChapterText(originalText);
+        return;
+    }
+
+    try {
+        alert("Translation ho raha hai...");
+
+        let url = "https://translate.googleapis.com/translate_a/single?client=dict-chrome-ex=auto&tl="
+            + language + "&dt=t&q=" + encodeURIComponent(originalText);
+
+        let response = await fetch(url);
+        let data = await response.json();
+
+        let translatedText = data[0].map(item => item[0]).join("");
+        showChapterText(translatedText);
+
+    } catch (error) {
+        alert("Translation nahi ho paya. Internet check karo.");
+    }
+  }
+  function speakChapter() {
+    let text = document.getElementById("readingArea").textContent;
+
+    if (!text.trim()) {
+        text = document.getElementById("chapterInput").value;
+    }
+
+    if (!text.trim()) {
+        alert("Chapter ka text nahi mila");
+        return;
+    }
+
+    if (!("speechSynthesis" in window)) {
+        alert("Tumhara browser voice support nahi karta");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    speech.rate = 0.9;
+
+    window.speechSynthesis.speak(speech);
+        }
+  
+function stopSpeaking() {
+    speechSynthesis.cancel();
+}
+    let allChapters = {};
+
+    for (let i = 1; i <= 20; i++) {
+        allChapters[i] = localStorage.getItem("chapter_" + i) || "";
+    }
+
+    let data = "window.chapters = " + JSON.stringify(allChapters, null, 4) + ";";
+
+    
+  
+    let button = document.createElement("button");
+    button.textContent = "📋 Copy All Chapters";
+    button.onclick = copyChapters;
+    document.body.appendChild(button);
+
+
+</script>
+<script src="chapters.js"></script>
+  <div id="chapterNav">
+    <button onclick="previousChapter()">⬅ Back</button>
+    <button onclick="nextChapter()">Next ➡</button>
+</div>
+
+<style>
+#chapterNav {
+    position: fixed;
+    bottom: 12px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px;
+    box-sizing: border-box;
+    z-index: 9999;
+}
+#chapterNav button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #222;
+    color: white;
+    font-size: 16px;
+}
+</style>
+</body>
+</html>
