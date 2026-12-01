@@ -327,8 +327,9 @@ let originalText = input.textContent;
     try {
         alert("Translation ho raha hai...");
 
-        let url = "https://translate.googleapis.com/translate_a/single?client=dict-chrome-ex=auto&tl="
-            + language + "&dt=t&q=" + encodeURIComponent(originalText);
+        let url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="
+    + language + "&dt=t&q=" + encodeURIComponent(originalText);
+
 
         let response = await fetch(url);
         let data = await response.json();
